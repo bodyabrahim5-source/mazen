@@ -1,0 +1,166 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Cairo', sans-serif;
+}
+
+body {
+    background-color: #010103;
+    overflow: hidden;
+    color: white;
+    user-select: none;
+    width: 100vw;
+    height: 100vh;
+}
+
+/* شاشة الترحيب الرائعة */
+#welcome-screen {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: radial-gradient(circle at center, #110427 0%, #010103 100%);
+    display: flex; justify-content: center; align-items: center;
+    z-index: 3000;
+    transition: 0.6s cubic-bezier(0.77, 0, 0.175, 1);
+}
+.welcome-box { text-align: center; padding: 20px; }
+.hyper-title {
+    font-size: 4rem; font-weight: 900;
+    background: linear-gradient(45deg, #00f2fe, #ff0844);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 15px rgba(255, 8, 68, 0.6));
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+}
+#start-btn {
+    margin-top: 25px; padding: 14px 50px; font-size: 1.2rem; font-weight: bold;
+    background: linear-gradient(90deg, #ff0844, #00f2fe); color: white;
+    border: none; border-radius: 30px; cursor: pointer; box-shadow: 0 0 25px #ff0844;
+    transition: 0.3s ease;
+}
+#start-btn:hover { transform: scale(1.05); box-shadow: 0 0 40px #00f2fe; }
+
+/* فضاء الـ Canvas */
+#canvas-container {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1;
+}
+
+#planets-container {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 5;
+    pointer-events: none;
+}
+
+/* كروت صور مازن الديناميكية السريعة */
+.planet-card {
+    position: absolute;
+    pointer-events: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    will-change: left, top, transform;
+}
+
+.planet-card img {
+    width: 85px;
+    height: 85px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #00f2fe;
+    box-shadow: 0 0 20px rgba(0, 242, 254, 0.5);
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* تأثير تحول النيون للون الوردي عند التمرير بالماوس مثل الفيديو */
+.planet-card:hover img {
+    transform: scale(1.18);
+    border-color: #ff0844;
+    box-shadow: 0 0 30px #ff0844;
+}
+
+/* تسميات الكواكب المضيئة أسفل الصور */
+.planet-name {
+    margin-top: 10px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    background: rgba(1, 1, 3, 0.85);
+    color: #e0e0e0;
+    padding: 3px 14px;
+    border-radius: 20px;
+    border: 1px solid rgba(0, 242, 254, 0.5);
+    white-space: nowrap;
+    box-shadow: 0 0 10px rgba(0, 242, 254, 0.2);
+    transition: 0.3s;
+}
+.planet-card:hover .planet-name {
+    background: #ff0844;
+    color: white;
+    border-color: #ff0844;
+    box-shadow: 0 0 15px #ff0844;
+}
+
+/* نافذة الكروت الزجاجية المنبثقة الفاخرة */
+.popup-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.8); backdrop-filter: blur(12px);
+    display: flex; justify-content: center; align-items: center; z-index: 4000;
+}
+.popup-card {
+    position: relative; background: rgba(255, 255, 255, 0.03); padding: 40px;
+    border-radius: 24px; text-align: center; max-width: 420px; width: 90%;
+    border: 1px solid rgba(255, 255, 255, 0.15); box-shadow: 0 30px 60px rgba(0, 0, 0, 0.7);
+    overflow: hidden;
+}
+.card-glow {
+    position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+    background: radial-gradient(circle, rgba(0, 242, 254, 0.15) 0%, transparent 60%); pointer-events: none;
+}
+.popup-card h3 { color: #00f2fe; font-size: 1.8rem; margin-bottom: 15px; text-shadow: 0 0 10px rgba(0,242,254,0.4); }
+.popup-card p { font-size: 1.1rem; line-height: 1.8; color: #e0e0e0; margin-bottom: 30px; }
+.popup-card button {
+    padding: 10px 35px; background: white; color: #010103; border: none;
+    border-radius: 20px; cursor: pointer; font-weight: 900; font-size: 1rem; transition: 0.3s;
+}
+.popup-card button:hover { background: #ff0844; color: white; box-shadow: 0 0 20px #ff0844; }
+
+.hidden { display: none !important; }
+/* 📱 تظبيط أبعاد الموبايل والشاشات الصغيرة عشان تطلع مظبوطة بالملي */
+@media (max-width: 768px) {
+    .hyper-title {
+        font-size: 2.4rem; /* تصغير عنوان LOVE YOU عشان ميتكسرش على سطرين */
+        letter-spacing: 1px;
+    }
+    
+    #start-btn {
+        padding: 12px 40px;
+        font-size: 1rem;
+    }
+
+    .planet-card img {
+        width: 65px; /* تصغير حجم صور الشخص شوية عشان تناسب شاشة الموبايل */
+        height: 65px;
+        border-width: 2.5px;
+    }
+
+    .planet-name {
+        font-size: 0.75rem; /* تصغير أسماء الكواكب */
+        padding: 2px 8px;
+        margin-top: 6px;
+    }
+
+    /* تظبيط كارت الرسائل جوه الموبايل */
+    .popup-card {
+        padding: 25px 20px;
+        width: 85%;
+    }
+    .popup-card h3 {
+        font-size: 1.4rem;
+    }
+    .popup-card p {
+        font-size: 0.95rem;
+        line-height: 1.6;
+        margin-bottom: 20px;
+    }
+}
